@@ -46,6 +46,8 @@ To reproduce the charts from the saved data, start at 03 and run each notebook f
 | `03_check_analysis.ipynb` | Check unique IDs, counts by group and how many adults have few recorded minutes. |
 | `04_eda_without_diabetes.ipynb` | Compare mean HbA1c by activity among adults without a reported diagnosis (Q1). |
 | `05_eda_with_diabetes.ipynb` | Repeat the comparison for adults who reported a diagnosis (Q2). |
+| `06_eda_compare_diabetes_groups.ipynb` | Compare HbA1c across activity groups by reported diabetes status (Q3). |
+| `07_eda_age_groups.ipynb` | Repeat the comparison within age groups 18–39, 40–59 and 60+ (Q4). |
 
 ### GCS locations
 
@@ -58,4 +60,4 @@ To rebuild the data, run 01, update the input run ID in 02 and choose a fresh ch
 
 ### Spark processing
 
-Notebook 03 caches the rows for repeated checks. Notebooks 04 and 05 filter by reported diagnosis and use reduceByKey to combine HbA1c sums and participant counts within partitions before shuffling. Each chart uses only three aggregated records collected on the driver. The means are unweighted and describe this sample.
+Notebook 03 caches the rows for repeated checks. Notebooks 04 and 05 filter by reported diagnosis and use reduceByKey to combine HbA1c sums and participant counts within partitions before shuffling. Each of those notebooks collects three group summaries. Notebook 06 groups by diagnosis and activity, and 07 adds age group to the key. They collect six and eighteen summaries, respectively, from 4,807 rows. The means are unweighted and describe this sample.
